@@ -1,0 +1,17 @@
+---
+interface Props {
+  username: string;
+  fullName: string;
+}
+
+const { username, fullName } = Astro.props;
+---
+
+<a class="max-w-[300px] flex flex-col shadow-lg rounded-xl rounded-t-3xl bg-white" href={`/athletes/${username}`}>
+  <img src={`/${encodeURI(username)}/profile.jpg`} class="rounded-t-3xl" alt="" />
+  <div class="p-4">
+    <h2 class="text-lg font-bold">{fullName}</h2>
+    <slot />
+    <p>@{username}</p>
+  </div>
+</a>

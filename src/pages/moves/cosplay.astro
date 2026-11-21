@@ -1,5 +1,5 @@
 ---
-import VideoCard from "../../components/VideoCard";
+import VideoCard from "../../components/VideoCard.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
 
@@ -18,7 +18,6 @@ import Layout from "../../layouts/Layout.astro";
 
   <div class="flex flex-wrap gap-6 justify-center p-6">
     <VideoCard
-      client:visible
       canonicalLink="https://www.instagram.com/p/Bug3YemDh3D/"
       cachedLink="https://cdn.glitch.global/de350676-520f-4f87-b3b5-059abafcaa0e/ronniestreetstunts_descent.mp4?v=1668554748968"
       username="ronniestreetstunts"
@@ -31,7 +30,6 @@ import Layout from "../../layouts/Layout.astro";
     </VideoCard>
 
     <VideoCard
-      client:visible
       canonicalLink="https://www.instagram.com/p/CS-aESolE4L/"
       cachedLink="https://cdn.glitch.global/de350676-520f-4f87-b3b5-059abafcaa0e/ronniestreetstunts_minecraft.mp4?v=1668573723111"
       username="ronniestreetstunts"

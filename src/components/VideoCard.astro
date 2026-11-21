@@ -1,0 +1,39 @@
+---
+interface Props {
+  username: string;
+  trickName: string;
+  trickTags?: string[];
+  canonicalLink: string;
+  cachedLink: string;
+}
+
+const { username, trickName, trickTags = [], canonicalLink, cachedLink } = Astro.props;
+const collectedMoves = ["webster", "kong", "cosplay"];
+---
+
+<div class="max-w-[300px] flex flex-col shadow-lg rounded-xl rounded-t-3xl bg-white">
+  <video class="max-w-md rounded-t-3xl col-span-1" controls muted>
+    <source src={cachedLink} type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <div class="px-4 mt-4">
+    <h2 class="text-lg font-bold">{trickName}</h2>
+    <slot />
+    <a class="attribution" href={canonicalLink}>@{username}</a>
+  </div>
+  <div class="text-sm text-blue-500 px-4 my-2 flex flex-wrap gap-2">
+    {trickTags.map(tag => collectedMoves.includes(tag)
+      ? <a href={`/moves/${tag}`}>#{tag}</a>
+      : <span class="text-gray-500">#{tag}</span>)}
+  </div>
+</div>
+
+<style>
+  .attribution {
+    background-image: var(--accent-gradient);
+    background-size: 400%;
+    background-position: 0%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>
