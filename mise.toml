@@ -1,0 +1,14 @@
+[settings.task]
+run_auto_install = false
+
+[tasks.setup]
+run = "sh scripts/in-dev-box setup"
+
+[tasks.dev]
+run = "sh scripts/in-dev-box run dev"
+
+[tasks.build]
+run = "sh scripts/in-dev-box run build"
+
+[tasks.preview]
+run = "sh scripts/in-dev-box run preview"

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+workspace=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ "${CONTAINER_ID:-}" != parkourlang-dev ]; then
+  exec distrobox enter --no-tty parkourlang-dev -- sh "$workspace/scripts/in-dev-box" "$@"
+fi
+cd "$workspace"
+mise_bin="$HOME/.local/bin/mise"
+if [ "$1" = setup ]; then
+  if [ ! -x "$mise_bin" ]; then
+    installer=$(mktemp)
+    trap 'rm -f "$installer"' EXIT
+    curl -fsSL https://mise.run -o "$installer"
+    MISE_VERSION=v2026.11.11 sh "$installer"
+    rm -f "$installer"
+  fi
+  "$mise_bin" trust
+  "$mise_bin" install
+  set -- ci
+fi
+exec "$mise_bin" exec -- npm "$@"
